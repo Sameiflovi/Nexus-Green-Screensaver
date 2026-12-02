@@ -37,6 +37,10 @@ class MprisClient(BaseClient):
         self.track_name = ""
         self.artist_name = ""
         self.albumart_url = ""
+        self.length_us = 0
+        self._player_iface = None
+        self._mpris_name = name
+        self._mpris_path = path
 
     def on_client_setup_complete(self):
         trackers.con_tracker_get().connect(self.proxy,
@@ -132,6 +136,37 @@ class MprisClient(BaseClient):
 
         return self.albumart_url
 
+    def get_length(self):
+        self.ensure_metadata()
+
+        return self.length_us
+
+    def get_position(self):
+        try:
+            if self._player_iface is None:
+                self._player_iface = Gio.DBusProxy.new_for_bus_sync(
+                    Gio.BusType.SESSION,
+                    Gio.DBusProxyFlags.NONE,
+                    None,
+                    self._mpris_name,
+                    self._mpris_path,
+                    "org.freedesktop.DBus.Properties",
+                    None)
+
+            result = self._player_iface.call_sync(
+                "Get",
+                GLib.Variant("(ss)", ("org.mpris.MediaPlayer2.Player", "Position")),
+                Gio.DBusCallFlags.NONE,
+                200,
+                None)
+            position = result.unpack()[0]
+            if isinstance(position, GLib.Variant):
+                position = position.unpack()
+
+            return int(position)
+        except Exception:
+            return None
+
     def on_failure(self, *args):
         pass
 
@@ -146,7 +181,12 @@ class MprisClient(BaseClient):
     def ensure_metadata(self):
         if not self.metadata:
             self.metadata = self.proxy.get_property("metadata")
+            self.length_us = 0
             if self.metadata:
+                try:
+                    self.length_us = int(self.metadata["mpris:length"])
+                except (KeyError, TypeError, ValueError):
+                    self.length_us = 0
                 try:
                     self.track_name = self.return_best_string(self.metadata["xesam:title"])
                 except KeyError:

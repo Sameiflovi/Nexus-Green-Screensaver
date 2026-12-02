@@ -3,7 +3,7 @@
 import gi
 gi.require_version('Cvc', '1.0')
 
-from gi.repository import Gtk
+from gi.repository import GLib, Gtk
 import datetime
 
 from util import trackers, utils
@@ -24,6 +24,7 @@ class PlayerControl(Gtk.Box):
 
         self.watcher = singletons.MediaPlayerWatcher
         self.player = self.watcher.get_best_player()
+        self.progress_timeout_id = None
 
         if self.player:
             self.build_layout()
@@ -38,6 +39,17 @@ class PlayerControl(Gtk.Box):
         vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
         self.pack_start(vbox, True, True, 2)
         vbox.pack_start(button_box, True, True, 0)
+
+        self.progress_bar = Gtk.ProgressBar()
+        self.progress_bar.set_no_show_all(True)
+        vbox.pack_start(self.progress_bar, False, False, 2)
+
+        self.progress_label = Gtk.Label()
+        self.progress_label.set_no_show_all(True)
+        self.progress_label.get_style_context().add_class("dim-label")
+        vbox.pack_start(self.progress_label, False, False, 0)
+
+        self.progress_timeout_id = GLib.timeout_add_seconds(1, self.update_progress)
         vbox.set_valign(Gtk.Align.CENTER)
 
         self.previous_button = TransparentButton("xsi-media-skip-backward-symbolic", Gtk.IconSize.BUTTON)
@@ -126,6 +138,23 @@ class PlayerControl(Gtk.Box):
         """
         self.update_labels()
 
+    def update_progress(self):
+        length = self.player.get_length()
+        position = self.player.get_position()
+
+        if not length or position is None:
+            self.progress_bar.hide()
+            self.progress_label.hide()
+            return True
+
+        fraction = max(0.0, min(1.0, float(position) / length))
+        self.progress_bar.set_fraction(fraction)
+        self.progress_label.set_text("%s / %s" % (format_time(position), format_time(length)))
+        self.progress_bar.show()
+        self.progress_label.show()
+
+        return True
+
     def update_labels(self):
         """
         Construct the track and artist-album labels as well as possible.
@@ -158,6 +187,10 @@ class PlayerControl(Gtk.Box):
         self.play_pause_button.set_image(image)
 
     def on_widget_destroy(self, widget, data=None):
+        if self.progress_timeout_id is not None:
+            GLib.source_remove(self.progress_timeout_id)
+            self.progress_timeout_id = None
+
         trackers.con_tracker_get().disconnect(self.player,
                                               "status-changed",
                                               self.on_playback_status_changed)
@@ -171,3 +204,10 @@ class PlayerControl(Gtk.Box):
         Checked by the AudioPanel, whether or not this widget should be displayed.
         """
         return self.player is not None
+
+
+def format_time(microseconds):
+    total_seconds = max(0, int(microseconds) // 1000000)
+    minutes, seconds = divmod(total_seconds, 60)
+
+    return "%d:%02d" % (minutes, seconds)
