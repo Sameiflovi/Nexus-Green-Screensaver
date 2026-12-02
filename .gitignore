@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*.bak-*
+*.failed-*
+*.before-*
+.venv/
+.pytest_cache/
+
+# Respaldos y paquetes
+*.bak
+*.tar
+*.tar.gz
+*.tar.zst
+*.deb
+
+# Material de desarrollo y datos de usuario (no publicar)
+development/
+user-data/
+*.log
+assets/wallpapers/

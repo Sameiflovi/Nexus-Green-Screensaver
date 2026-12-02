@@ -1,0 +1,16 @@
+NEXUS-GREEN
+===========
+
+Modificación (fork) de cinnamon-screensaver 6.6.3+mint22.3, incluido en Linux Mint 22.3 Cinnamon.
+
+Proyecto original: https://github.com/linuxmint/cinnamon-screensaver
+Licencia: GPL-2.0-or-later (ver LICENSE).
+
+Copyright del código original (según /usr/share/doc/cinnamon-screensaver/copyright):
+- 2003, Bill Nottingham
+- 1989-1991, Free Software Foundation, Inc.
+- 1991-2004, Jamie Zawinski
+- 2016, Michael Webster
+- 2006, Ray Strode
+- 2002, Sun Microsystems
+- 2004-2006, William Jon McCann
