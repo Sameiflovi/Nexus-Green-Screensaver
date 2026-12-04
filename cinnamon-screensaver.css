@@ -1,0 +1,747 @@
+.csstage {
+}
+
+.csstage .unlockbox {
+    color: #eeeeee;
+    font-size: 20px;
+    text-shadow: 1px 1px alpha(black, 0.8);
+}
+
+.csstage .clock {
+    color: #eeeeee;
+    text-shadow: 1px 1px alpha(black, 0.8);
+}
+
+.csstage .toppanel {
+    border-color: alpha(white, .2);
+    border-style: solid;
+    color: white;
+    background-color: transparent;
+    background-image: linear-gradient(to bottom, rgba(0, 0, 0, .2), rgba(0, 0, 0, 0));
+}
+
+.csstage .audiopanel {
+    border-width: 0 1px 1px 0;
+    border-radius: 0 0 3px 0;
+    background-color: rgba(255, 255, 255, .05);
+}
+
+.csstage .infopanel {
+    border-width: 0 0 1px 1px;
+    border-radius: 0 0 0 3px;
+    background-color: rgba(255, 255, 255, .05);
+}
+
+.csstage .notificationwidget,
+.csstage .powerwidget {
+    font-size: 12px;
+    font-weight: bold;
+    color: white;
+    background-color: transparent;
+    background-image: none;
+    text-shadow: 1px 1px alpha(black, 0.8);
+    padding: 6px;
+}
+
+.csstage .auth-message {
+    font-size: 15px;
+    color: red;
+}
+
+.csstage .caps-message {
+    font-size: 15px;
+    color: orange;
+}
+
+.csstage .framedimage {
+    border-radius: 4px;
+    border: 4px solid;
+    background-color: alpha(grey, .25);
+    background-clip: border-box;
+    border-color: @theme_selected_bg_color;
+    box-shadow: 1px 1px alpha(black, 0.8);
+}
+
+.csstage .passwordentry {
+    font-size: 15px;
+    box-shadow: none;
+    border-color: alpha(white, .2);
+    border-style: solid;
+    color: white;
+    background-image: none;
+    background-color: rgba(0, 0, 0, .6);
+    border-image: none;
+    border-width: 1px;
+    box-shadow: none;
+}
+
+.csstage .passwordentry progress {
+    margin: 2px;
+    padding: 0;
+    border-radius: 0;
+    border-width: 0 0 2px;
+    border-color: alpha(@theme_selected_bg_color, .7);
+}
+
+.csstage .passwordentry progress:focus {
+    background-color: transparent;
+}
+
+.csstage .passwordentry image.left {
+    padding-right: 14px;
+}
+
+/* Use :backdrop for alt-text keyboard layout */
+.csstage .passwordentry:backdrop {
+    font-family: monospace;
+    font-size: 14px;
+    color: @theme_selected_bg_color;
+}
+
+.csstage .transparentbutton {
+    -gtk-icon-style: requested;
+    border-color: alpha(white, .2);
+    border-image: none;
+    box-shadow: none;
+    background-image: none;
+    background-color: rgba(0, 0, 0, .6);
+    border-radius: 20px;
+    -gtk-outline-radius: 20px;
+    outline-color: transparent;
+    color: alpha(white, .7);
+    border-width: 1px;
+    padding: 4px;
+}
+
+.csstage .transparentbutton image {
+    color: alpha(white, .7);
+}
+
+.csstage .transparentbutton:disabled image {
+    color: #333333;
+}
+
+.csstage .passwordentry:focus,
+.csstage .transparentbutton:focus {
+    border-color: @theme_selected_bg_color;
+    box-shadow: 1px 1px alpha(white, 0.1);
+}
+
+.csstage .passwordentry:hover,
+.csstage .transparentbutton:hover {
+    border-color: alpha(white, .2);
+    background-color: alpha(grey, .2);
+    box-shadow: 1px 1px alpha(white, 0.1);
+}
+
+.csstage .passwordentry:hover:focus,
+.csstage .transparentbutton:hover:focus {
+    border-color: @theme_selected_bg_color;
+    box-shadow: 1px 1px alpha(white, 0.1);
+}
+
+.csstage .passwordentry:active,
+.csstage .transparentbutton:active {
+    border-color: @theme_selected_bg_color;
+    box-shadow: 1px 1px alpha(white, 0.1);
+}
+
+.csstage .passwordentry:active:focus,
+.csstage .transparentbutton:active:focus {
+    border-color: @theme_selected_bg_color;
+    box-shadow: 1px 1px alpha(white, 0.1);
+}
+
+.csstage .volumeslider {
+    min-height: 24px;
+    min-width: 100px;
+    background-color: rgba(255, 255, 255, .1);
+    color: @theme_selected_bg_color;
+    padding: 3px 0px 3px 0px;
+}
+
+.csstage scale.volumeslider slider {
+    min-height: 24px;
+    min-width: 4px;
+    margin: -9px; }
+
+.csstage .volumeslider:disabled {
+    background-color: alpha(white, .5);
+}
+
+.csstage .trackname {
+    font-family: ubuntu;
+    font-size: 14px;
+    text-shadow: 1px 1px alpha(black, 0.8);
+    background-image: none;
+    background-color: transparent;
+}
+
+.csstage .albumartist {
+    font-family: ubuntu;
+    font-size: 10px;
+    text-shadow: 1px 1px alpha(black, 0.8);
+    background-image: none;
+    background-color: transparent;
+}
+
+.csstage GtkViewport {
+    background-color: transparent;
+    background-image: none;
+}
+
+.csstage .osk-button {
+    -gtk-icon-style: requested;
+    border-color: alpha(white, .2);
+    border-image: none;
+    box-shadow: none;
+    background-image: none;
+    background-color: transparent;
+    border-radius: 4px;
+    -gtk-outline-radius: 4px;
+    outline-color: transparent;
+    color: alpha(white, .7);
+    border-width: 1px;
+    padding: 4px;
+}
+
+.csstage .osk-button image {
+    color: alpha(white, .7);
+}
+
+.csstage .osk-button:disabled image {
+    color: #333333;
+}
+
+.csstage .osk-button:focus {
+    background-color: alpha(grey, .3);
+    border-color: @theme_selected_bg_color;
+    box-shadow: 1px 1px alpha(white, 0.1);
+}
+
+.csstage .osk-button:hover {
+    border-color: alpha(white, .2);
+    background-color: alpha(grey, .2);
+    box-shadow: 1px 1px alpha(white, 0.1);
+}
+
+.csstage .osk-button:hover:focus {
+    border-color: @theme_selected_bg_color;
+    background-color: alpha(grey, .4);
+    box-shadow: 1px 1px alpha(white, 0.1);
+}
+
+.csstage .osk-button:active {
+    border-color: @theme_selected_bg_color;
+    background-color: alpha(grey, .5);
+    box-shadow: 1px 1px alpha(white, 0.1);
+}
+
+.csstage .osk-button:active:focus {
+    border-color: @theme_selected_bg_color;
+    background-color: alpha(grey, .55);
+    box-shadow: 1px 1px alpha(white, 0.1);
+}
+
+.csstage .osk-popover {
+    background-color: black;
+}
+
+/* NEXUS GREEN — personalización del protector de Cinnamon */
+
+.csstage .unlockbox {
+    color: #E8F7EB;
+    font-size: 20px;
+    text-shadow: 1px 2px 8px rgba(0, 0, 0, 0.75);
+    background-color: rgba(8, 22, 12, 0.34);
+    background-image: linear-gradient(to bottom,
+        rgba(220, 255, 228, 0.14),
+        rgba(5, 17, 9, 0.30));
+    border: 1px solid rgba(125, 255, 155, 0.58);
+    border-radius: 18px;
+    padding: 18px 22px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.csstage .clock {
+    color: #DDFBE2;
+    text-shadow: 1px 3px 12px rgba(0, 0, 0, 0.90);
+}
+
+.csstage .passwordentry {
+    font-size: 15px;
+    color: #F2FFF4;
+    background-color: rgba(3, 12, 5, 0.38);
+    background-image: linear-gradient(to bottom,
+        rgba(225, 255, 233, 0.10),
+        rgba(4, 18, 8, 0.26));
+    border: 1px solid rgba(97, 245, 126, 0.65);
+    border-radius: 10px;
+    padding: 7px 10px;
+    box-shadow: none;
+}
+
+.csstage .passwordentry:focus,
+.csstage .transparentbutton:focus {
+    border-color: #75F08A;
+    box-shadow: 0 0 0 1px rgba(117, 240, 138, 0.35);
+}
+
+.csstage .transparentbutton {
+    color: #B8FAC3;
+    background-image: none;
+    background-color: rgba(3, 12, 5, 0.88);
+    border: 1px solid rgba(117, 240, 138, 0.40);
+    border-radius: 10px;
+}
+
+.csstage .transparentbutton image {
+    color: #B8FAC3;
+}
+
+
+/* NEXUS GREEN: avatar circular */
+.csstage .framedimage {
+    border-radius: 180px;
+    border: 4px solid #75F08A;
+    border-color: #75F08A;
+    background-color: rgba(4, 16, 7, 0.25);
+    background-clip: border-box;
+    box-shadow: 0 0 0 5px rgba(87, 230, 117, 0.20);
+}
+
+/* NEXUS GREEN: cristal del reloj en ambas vistas */
+.csstage .clock {
+    color: #DDFBE2;
+    text-shadow: 1px 3px 12px rgba(0, 0, 0, 0.90);
+    background-color: rgba(4, 16, 7, 0.78);
+    border: 1px solid rgba(87, 230, 117, 0.55);
+    border-radius: 18px;
+    padding: 18px 22px;
+}
+
+/* NEXUS GREEN: panel del reloj interno */
+.nexus-clock-panel,
+.csstage .nexus-clock-panel {
+    background-color: rgba(4, 16, 7, 0.48);
+    background-clip: padding-box;
+    border: 1px solid rgba(87, 230, 117, 0.55);
+    border-radius: 16px;
+    padding: 7px 18px 2px;
+}
+
+
+/* NEXUS GREEN: recorte inferior de 5px del reloj */
+.csstage .nexus-clock-message {
+    margin-bottom: -5px;
+}
+
+
+/* NEXUS GREEN — panel de temperaturas, cristal oscuro y verde neón */
+.csstage .nexus-temperature-panel {
+    color: #E8F7EB;
+    background-color: rgba(3, 12, 5, 0.94);
+    background-image: linear-gradient(to bottom,
+        rgba(220, 255, 228, 0.10),
+        rgba(0, 0, 0, 0.42));
+    border: 1px solid rgba(87, 230, 117, 0.82);
+    border-radius: 18px;
+    padding: 12px 14px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+}
+
+.csstage .nexus-temperature-title {
+    color: #B8FAC3;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 2px 0 5px 0;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.95);
+}
+
+.csstage .nexus-temperature-tile {
+    color: #E8F7EB;
+    background-color: rgba(1, 8, 3, 0.96);
+    background-image: linear-gradient(to bottom,
+        rgba(225, 255, 233, 0.09),
+        rgba(0, 0, 0, 0.36));
+    border: 1px solid rgba(87, 230, 117, 0.72);
+    border-radius: 14px;
+    padding: 9px 5px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.70);
+}
+
+.csstage .nexus-temperature-icon {
+    color: #75F08A;
+    font-size: 20px;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.95);
+}
+
+.csstage .nexus-temperature-label {
+    color: #E8F7EB;
+    font-size: 12px;
+    font-weight: bold;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+}
+
+.csstage .nexus-temperature-value {
+    color: #A3F5B0;
+    font-size: 19px;
+    font-weight: bold;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.95);
+}
+
+.csstage .nexus-temperature-source {
+    color: #B8FAC3;
+    font-size: 10px;
+    padding-top: 3px;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+}
+
+
+/* NEXUS GREEN: teclado virtual más legible y con cierre visible */
+.csstage .nexus-osk-panel {
+    background-color: rgba(2, 10, 4, 0.97);
+    background-image: none;
+    border: 1px solid rgba(117, 240, 138, 0.65);
+    border-radius: 12px;
+    padding: 8px;
+}
+
+.csstage .nexus-osk-title {
+    color: #B8FAC3;
+    font-size: 12px;
+}
+
+.csstage .nexus-osk-close {
+    color: #B8FAC3;
+    background-color: rgba(3, 12, 5, 0.98);
+    background-image: none;
+    border: 1px solid rgba(117, 240, 138, 0.65);
+    border-radius: 6px;
+    padding: 3px 9px;
+}
+
+.csstage .nexus-osk-close:hover {
+    background-color: rgba(117, 240, 138, 0.22);
+    border-color: #75F08A;
+}
+
+.csstage .osk-button {
+    color: #B8FAC3;
+    background-color: rgba(4, 18, 8, 0.98);
+    background-image: none;
+    border: 1px solid rgba(117, 240, 138, 0.40);
+    border-radius: 6px;
+}
+
+.csstage .osk-button:hover {
+    background-color: rgba(117, 240, 138, 0.22);
+    border-color: #75F08A;
+}
+
+.csstage .osk-button:active {
+    background-color: rgba(117, 240, 138, 0.40);
+}
+
+/* NEXUS GREEN: ojo con brillo pulsante al pasar el cursor */
+.csstage .passwordentry image.right {
+    color: #B8FAC3;
+    opacity: 0.88;
+    -gtk-icon-transform: scale(1);
+    -gtk-icon-shadow: none;
+}
+
+.csstage .passwordentry.nexus-eye-hover image.right {
+    color: #75F08A;
+    opacity: 1;
+    -gtk-icon-transform: scale(1.22);
+    -gtk-icon-shadow: 0 0 8px #75F08A;
+    animation: nexus-eye-pulse 700ms ease-in-out infinite alternate;
+}
+
+@keyframes nexus-eye-pulse {
+    from {
+        opacity: 0.72;
+        -gtk-icon-shadow: 0 0 2px #75F08A;
+    }
+    50% {
+        opacity: 1;
+        -gtk-icon-shadow: 0 0 12px #75F08A;
+    }
+    to {
+        opacity: 0.84;
+        -gtk-icon-shadow: 0 0 5px #75F08A;
+    }
+}
+
+/* NEXUS GREEN — modal meteorológico horizontal v1 */
+/* El panel térmico original conserva sus reglas y sus dimensiones. */
+.csstage button.nexus-temperature-tile-button {
+    background-image: none;
+    background-color: transparent;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+    min-height: 0;
+}
+
+.csstage button.nexus-temperature-tile-button:hover,
+.csstage button.nexus-temperature-tile-button:focus,
+.csstage button.nexus-temperature-tile-button:active {
+    background-image: none;
+    background-color: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+.csstage button.nexus-temperature-tile-button:hover .nexus-temperature-tile {
+    border-color: #75F08A;
+    background-color: rgba(10, 35, 15, 0.90);
+}
+
+.csstage .nexus-weather-details {
+    color: #E8F7EB;
+    background-color: rgba(3, 12, 5, 0.88);
+    background-image: linear-gradient(to bottom,
+        rgba(117, 240, 138, 0.16),
+        rgba(34, 94, 46, 0.10),
+        rgba(0, 0, 0, 0.22));
+    border: 1px solid rgba(87, 230, 117, 0.82);
+    border-radius: 16px;
+    padding: 10px 12px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.75);
+}
+
+.csstage .nexus-weather-heading {
+    color: #75F08A;
+    font-size: 13px;
+    font-weight: bold;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+}
+
+.csstage .nexus-weather-location-group {
+    background-color: rgba(1, 8, 3, 0.80);
+    border: 1px solid rgba(87, 230, 117, 0.48);
+    border-radius: 8px;
+    padding: 2px;
+}
+
+.csstage button.nexus-weather-location-button {
+    color: #DDFBE2;
+    background-image: none;
+    background-color: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    box-shadow: none;
+    padding: 4px 9px;
+    font-size: 10px;
+    font-weight: bold;
+    min-height: 23px;
+}
+
+.csstage button.nexus-weather-location-button:checked {
+    color: #07140A;
+    background-image: none;
+    background-color: #75F08A;
+    border-color: #75F08A;
+    box-shadow: none;
+}
+
+.csstage button.nexus-weather-location-button:hover {
+    border-color: rgba(117, 240, 138, 0.78);
+}
+
+.csstage button.nexus-weather-close {
+    color: #B8FAC3;
+    background-image: none;
+    background-color: rgba(8, 25, 12, 0.96);
+    border: 1px solid rgba(117, 240, 138, 0.58);
+    border-radius: 7px;
+    box-shadow: none;
+    min-width: 27px;
+    min-height: 27px;
+    padding: 0 6px;
+    font-size: 18px;
+}
+
+.csstage button.nexus-weather-close:hover {
+    color: #FFFFFF;
+    background-color: rgba(117, 240, 138, 0.22);
+    border-color: #75F08A;
+}
+
+.csstage .nexus-weather-condition {
+    color: #B8FAC3;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.csstage .nexus-weather-current-tile {
+    background-color: rgba(9, 28, 13, 0.88);
+    border: 1px solid rgba(117, 240, 138, 0.34);
+    border-radius: 9px;
+    padding: 6px 7px;
+}
+
+.csstage .nexus-weather-current-value {
+    color: #75F08A;
+    font-size: 20px;
+    font-weight: bold;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, 0.95);
+}
+
+.csstage .nexus-weather-metric {
+    background-color: rgba(9, 28, 13, 0.78);
+    border: 1px solid rgba(117, 240, 138, 0.24);
+    border-radius: 8px;
+    padding: 5px 6px;
+}
+
+.csstage .nexus-weather-metric-title {
+    color: #CDEFD3;
+    font-size: 9px;
+}
+
+.csstage .nexus-weather-metric-value {
+    color: #B8FAC3;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.csstage .nexus-weather-status {
+    color: rgba(221, 251, 226, 0.78);
+    font-size: 9px;
+}
+
+.csstage .nexus-weather-section-title {
+    color: #75F08A;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+}
+
+.csstage .nexus-weather-hour-scroll {
+    background-color: transparent;
+    background-image: none;
+    border: 0;
+}
+
+.csstage .nexus-weather-hour-card {
+    color: #DDFBE2;
+    background-color: rgba(9, 28, 13, 0.88);
+    border: 1px solid rgba(117, 240, 138, 0.28);
+    border-radius: 8px;
+    padding: 4px 2px;
+}
+
+.csstage .nexus-weather-hour-time {
+    color: rgba(221, 251, 226, 0.78);
+    font-size: 9px;
+}
+
+.csstage .nexus-weather-hour-icon {
+    font-size: 17px;
+}
+
+.csstage .nexus-weather-hour-temp {
+    color: #B8FAC3;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.csstage .nexus-weather-hour-rain {
+    color: #75F08A;
+    font-size: 8px;
+}
+
+.csstage .nexus-weather-day-card {
+    color: #DDFBE2;
+    background-color: rgba(9, 28, 13, 0.78);
+    border: 1px solid rgba(117, 240, 138, 0.25);
+    border-radius: 8px;
+    padding: 5px 7px;
+}
+
+.csstage .nexus-weather-day-name {
+    color: #B8FAC3;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.csstage .nexus-weather-day-icon {
+    font-size: 16px;
+}
+
+.csstage .nexus-weather-day-temps {
+    color: #E8F7EB;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+.csstage .nexus-weather-day-rain {
+    color: #75F08A;
+    font-size: 9px;
+}
+
+.csstage .nexus-weather-attribution {
+    color: rgba(184, 250, 195, 0.62);
+    font-size: 8px;
+}
+
+/* NEXUS GREEN — transparencia recuperada de backup horizontal */
+.csstage .nexus-temperature-tile {
+    background-color: rgba(8, 25, 12, 0.69);
+    background-image: none;
+    border-color: rgba(117, 240, 138, 0.34);
+}
+
+/* NEXUS GREEN — transparencia sutil de temperaturas */
+.csstage .nexus-temperature-panel {
+    background-color: rgba(3, 12, 5, 0.90);
+}
+
+.csstage .nexus-temperature-tile {
+    background-color: rgba(1, 8, 3, 0.88);
+}
+
+/* NEXUS GREEN — degradado verde sutil en tarjetas térmicas */
+.csstage .nexus-temperature-tile {
+    background-image: linear-gradient(to bottom,
+        rgba(117, 240, 138, 0.16),
+        rgba(34, 94, 46, 0.10),
+        rgba(0, 0, 0, 0.22));
+}
+
+
+
+/* NEXUS GREEN — barra horaria fina */
+.csstage .nexus-weather-hour-scroll scrollbar.horizontal {
+    min-height: 4px;
+    background-color: transparent;
+    background-image: none;
+}
+
+.csstage .nexus-weather-hour-scroll scrollbar.horizontal trough {
+    min-height: 4px;
+    background-color: rgba(1, 8, 3, 0.70);
+    background-image: none;
+    border: 0;
+    border-radius: 4px;
+}
+
+.csstage .nexus-weather-hour-scroll scrollbar.horizontal slider {
+    min-height: 4px;
+    min-width: 22px;
+    background-color: rgba(117, 240, 138, 0.62);
+    background-image: none;
+    border: 1px solid rgba(117, 240, 138, 0.50);
+    border-radius: 4px;
+    box-shadow: none;
+}
+
+.csstage .nexus-weather-hour-scroll scrollbar.horizontal slider:hover {
+    background-color: #75F08A;
+    border-color: #75F08A;
+}

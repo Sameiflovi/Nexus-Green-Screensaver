@@ -5,6 +5,7 @@ __pycache__/
 *.before-*
 .venv/
 .pytest_cache/
+.vscode/
 
 # Respaldos y paquetes
 *.bak
