@@ -1,6 +1,6 @@
 #!/usr/bin/python3
 # coding: utf-8
-
+import traceback
 import math
 
 import cairo
@@ -87,8 +87,8 @@ class FramedImage(Gtk.Image):
             if CIRCULAR:
                 try:
                     scale_factor = self.get_scale_factor()
-                    width = surface.get_width()
-                    height = surface.get_height()
+                    width = pixbuf.get_width()
+                    height = pixbuf.get_height()
                     circular_surface = cairo.ImageSurface(
                         cairo.FORMAT_ARGB32, width, height
                     )
@@ -111,8 +111,8 @@ class FramedImage(Gtk.Image):
                     context.set_source_surface(surface, 0, 0)
                     context.paint()
                     surface = circular_surface
-                except (cairo.Error, MemoryError):
-                    pass
+                except Exception:
+                    traceback.print_exc()
             self.set_from_surface(surface)
             self.emit("surface-changed", surface)
         else:
