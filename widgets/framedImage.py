@@ -1,6 +1,9 @@
 #!/usr/bin/python3
 # coding: utf-8
 
+import math
+
+import cairo
 import gi
 
 gi.require_version('CinnamonDesktop', '3.0')
@@ -8,6 +11,7 @@ from gi.repository import Gtk, GdkPixbuf, Gio, GLib, GObject, Gdk
 
 from util import utils, trackers
 
+CIRCULAR = True
 MAX_IMAGE_SIZE = 320
 MAX_IMAGE_SIZE_LOW_RES = 200
 
@@ -80,6 +84,35 @@ class FramedImage(Gtk.Image):
             surface = Gdk.cairo_surface_create_from_pixbuf(pixbuf,
                                                            self.get_scale_factor(),
                                                            self.get_window())
+            if CIRCULAR:
+                try:
+                    scale_factor = self.get_scale_factor()
+                    width = surface.get_width()
+                    height = surface.get_height()
+                    circular_surface = cairo.ImageSurface(
+                        cairo.FORMAT_ARGB32, width, height
+                    )
+                    circular_surface.set_device_scale(scale_factor, scale_factor)
+                    context = cairo.Context(circular_surface)
+                    context.set_operator(cairo.OPERATOR_CLEAR)
+                    context.paint()
+                    context.set_operator(cairo.OPERATOR_OVER)
+                    logical_width = width / float(scale_factor)
+                    logical_height = height / float(scale_factor)
+                    radius = min(logical_width, logical_height) / 2.0
+                    context.arc(
+                        logical_width / 2.0,
+                        logical_height / 2.0,
+                        radius,
+                        0,
+                        2 * math.pi,
+                    )
+                    context.clip()
+                    context.set_source_surface(surface, 0, 0)
+                    context.paint()
+                    surface = circular_surface
+                except (cairo.Error, MemoryError):
+                    pass
             self.set_from_surface(surface)
             self.emit("surface-changed", surface)
         else:
