@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=NEXUS Weather (beta)
+Comment=Configurar la ciudad del clima del screensaver
+Icon=preferences-desktop
+# El instalador sustituye Exec por una ruta absoluta del usuario.
+Exec=python3 tools/nexus_weather_config.py
+Categories=Settings;
+Terminal=false
